@@ -1,13 +1,13 @@
 # Paisabazaar Intent Classifier & Parameter Extractor
 
 Routes a raw chat/search query to a product and extracts eligibility parameters, using
-Groq function calling (`openai/gpt-oss-120b`) with a Pydantic-validated output.
+Groq function calling (`openai/gpt-oss-20b`) with a Pydantic-validated output.
 
 ## Run
 ```
 cd backend
 pip install -r requirements.txt
-cp .env.example .env          # add your GROQ_API_KEY
+.env          # add your GROQ_API_KEY
 python route_intent.py                 # mock queries A, B, C
 python route_intent.py "your query"    # single query
 python route_intent.py --offline       # rules only, no key needed
@@ -28,7 +28,7 @@ python -m pytest -q [--llm]            # tests (--llm hits the API)
   automatic rule-based fallback. Every request logs `latency_ms [OK|SLOW]` and token counts to
   stdout and `logs/route_intent.log`.
 
-## Sample (warm, gpt-oss-120b)
+## Sample (warm, gpt-oss-20b)
 | Query | Product | Latency | Tokens in/out |
 |---|---|---|---|
 | A | PERSONAL_LOAN, 500000, 760, 60000, HIGH | ~645 ms | 307/106 |
