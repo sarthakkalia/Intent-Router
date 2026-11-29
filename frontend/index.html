@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intent Router</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Intent Router</h1>
+    <p>Classify a Paisabazaar query and extract eligibility details.</p>
+  </header>
+
+  <form id="form">
+    <textarea id="query" rows="3" placeholder="e.g. I need 5 lakhs urgently, CIBIL 760, salary 60k"></textarea>
+    <div class="row">
+      <label class="check"><input type="checkbox" id="offline"> Offline (rules only)</label>
+      <button type="submit" id="go">Analyze</button>
+    </div>
+  </form>
+
+  <div class="samples" id="samples"></div>
+
+  <p id="error" class="error" hidden></p>
+
+  <section id="out" hidden>
+    <div class="badges">
+      <span id="product" class="badge"></span>
+      <span id="urgency" class="badge"></span>
+    </div>
+    <dl class="grid">
+      <div><dt>Requested amount</dt><dd id="amount"></dd></div>
+      <div><dt>Credit score</dt><dd id="score"></dd></div>
+      <div><dt>Monthly income</dt><dd id="income"></dd></div>
+      <div><dt>Latency</dt><dd id="latency"></dd></div>
+    </dl>
+    <p id="meta" class="meta"></p>
+    <details open><summary>JSON</summary><pre id="json"></pre></details>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
