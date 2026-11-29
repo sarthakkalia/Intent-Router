@@ -1,4 +1,4 @@
-# Paisabazaar Intent Classifier & Parameter Extractor
+# Intent Classifier & Parameter Extractor
 
 Routes a raw chat/search query to a product and extracts eligibility parameters, using
 Groq function calling (`openai/gpt-oss-20b`) with a Pydantic-validated output.
